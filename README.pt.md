@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: revisão de formulários de propostas NSFC — linhas do corpo e propriedades do documento, com listas de achados e skipped">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: revisão de formulários de propostas NSFC — linhas do corpo e propriedades do documento, com listas de achados e skipped">
 </picture>
 
 # dsh-nsfc-form-check
@@ -51,11 +51,11 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-nsfc-form-check: linhas do corpo + propriedades do documento → portão de listas e três trilhas de regras (NF-001…NF-015) → listas issues / skipped">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-nsfc-form-check: linhas do corpo + propriedades do documento → portão de listas e três trilhas de regras (NF-001…NF-015) → listas issues / skipped">
 </picture>
 
-![dsh-nsfc-form-check: execução real de terminal](docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

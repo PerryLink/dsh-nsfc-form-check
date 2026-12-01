@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-nsfc-form-check-hero-zh-light.webp" width="100%" alt="dsh-nsfc-form-check：国自然申请书形式审查——正文逐行、属性逐字段，读出发现与 skipped 两份清单">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-zh-light.webp" width="100%" alt="dsh-nsfc-form-check：国自然申请书形式审查——正文逐行、属性逐字段，读出发现与 skipped 两份清单">
 </picture>
 
 # dsh-nsfc-form-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-nsfc-form-check
 
 ## 它是什么
 
-![dsh-nsfc-form-check 真实终端运行](docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -57,8 +57,8 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="dsh-nsfc-form-check 结构：正文行与文档属性双通道 → 名单闸门与三轨规则（NF-001…NF-015）→ issues / skipped 两份清单">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="dsh-nsfc-form-check 结构：正文行与文档属性双通道 → 名单闸门与三轨规则（NF-001…NF-015）→ issues / skipped 两份清单">
 </picture>
 
 ## 三步上手

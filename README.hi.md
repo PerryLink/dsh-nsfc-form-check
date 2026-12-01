@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: NSFC प्रस्ताव फ़ॉर्म समीक्षा — मुख्य पाठ की पंक्तियाँ और दस्तावेज़ गुण, निष्कर्ष और skipped सूचियाँ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: NSFC प्रस्ताव फ़ॉर्म समीक्षा — मुख्य पाठ की पंक्तियाँ और दस्तावेज़ गुण, निष्कर्ष और skipped सूचियाँ">
 </picture>
 
 # dsh-nsfc-form-check
@@ -51,11 +51,11 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="dsh-nsfc-form-check संरचना: मुख्य पाठ की पंक्तियाँ + दस्तावेज़ गुण → रोस्टर गेट और तीन नियम ट्रैक (NF-001…NF-015) → issues / skipped सूचियाँ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="dsh-nsfc-form-check संरचना: मुख्य पाठ की पंक्तियाँ + दस्तावेज़ गुण → रोस्टर गेट और तीन नियम ट्रैक (NF-001…NF-015) → issues / skipped सूचियाँ">
 </picture>
 
-![dsh-nsfc-form-check का असली टर्मिनल रन](docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

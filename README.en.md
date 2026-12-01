@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: NSFC proposal form review — body lines and document properties, producing findings and skipped lists">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: NSFC proposal form review — body lines and document properties, producing findings and skipped lists">
 </picture>
 
 # dsh-nsfc-form-check
@@ -53,8 +53,8 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="dsh-nsfc-form-check structure: body lines + document properties → roster gate and three rule tracks (NF-001…NF-015) → issues / skipped lists">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="dsh-nsfc-form-check structure: body lines + document properties → roster gate and three rule tracks (NF-001…NF-015) → issues / skipped lists">
 </picture>
 
 ## Three-step setup
@@ -135,7 +135,7 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
 
 ### Examples
 
-![dsh-nsfc-form-check: real terminal run](docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
