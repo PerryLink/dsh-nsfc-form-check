@@ -108,6 +108,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
   const configured = rosterFrom(config)
   return ctx.tools.register(
     defineTool({
+      deferLoading: true,
       name: TOOL_NAME,
       description:
         '按声明的规则库核对基金申请书文本与电子文档属性中的身份信息，以及材料长度与形式审查清单。' +
