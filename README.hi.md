@@ -100,7 +100,7 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
    nsfc_form_check: quickstart OK — output matches expected/result.json
    ```
 
-   अपेक्षित परिणाम 1 निष्कर्ष और 14 `skipped` प्रविष्टियाँ हैं, जो `samples/quickstart/expected/result.json` में दर्ज हैं; इनपुट और स्क्रीनशॉट `samples/quickstart/input/` तथा `docs/assets/quickstart.png` में हैं।
+   अपेक्षित परिणाम 1 निष्कर्ष, 7 `skipped` प्रविष्टियाँ और 7 बिना अंतर के निष्पादित (`clean`) नियम हैं, जो `samples/quickstart/expected/result.json` में दर्ज हैं; इनपुट और स्क्रीनशॉट `samples/quickstart/input/` तथा `docs/assets/quickstart.png` में हैं।
 
 **अनइंस्टॉल**: `dsh plugin --profile <name> remove dsh-nsfc-form-check` (या प्रोफ़ाइल पैच से पंक्ति हटाएँ)।
 

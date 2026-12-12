@@ -67,6 +67,10 @@ export interface Report {
   checkedAt: string
   summary: { error: number; warn: number; info: number }
   rulesetVersion: string
+  /** Rules that executed and found no difference. Optional for older callers. */
+  clean?: string[]
+  /** Non-fatal notes from the material reader, e.g. unchecked docx parts. */
+  warnings?: string[]
   /** Always present. Empty means every declared rule ran. */
   skipped: Skipped[]
   issues: Issue[]
@@ -110,6 +114,10 @@ export interface MakeReportInput {
   checkedAt: string
   issues: readonly Issue[]
   skipped: readonly Skipped[]
+  /** Rules that executed and found no difference. */
+  clean?: readonly string[]
+  /** Reader warnings to carry into the report. */
+  warnings?: readonly string[]
 }
 
 /** Assemble a Report with a derived summary and a deterministic issue order. */
@@ -120,7 +128,7 @@ export function makeReport(input: MakeReportInput): Report {
     if (left.ruleId !== right.ruleId) return left.ruleId < right.ruleId ? -1 : 1
     return left.id < right.id ? -1 : left.id > right.id ? 1 : 0
   })
-  return {
+  const report: Report = {
     plugin: input.plugin,
     target: input.target,
     checkedAt: input.checkedAt,
@@ -129,6 +137,12 @@ export function makeReport(input: MakeReportInput): Report {
     skipped: [...input.skipped],
     issues,
   }
+  // Keep these out of the object unless the caller supplies them. The paper
+  // plugin runs the same Report type without a clean/warnings concept, and an
+  // absent field is less disruptive than a field that suddenly appears empty.
+  if (input.clean !== undefined) report.clean = [...input.clean]
+  if (input.warnings !== undefined) report.warnings = [...input.warnings]
+  return report
 }
 
 /** Canonical JSON with object keys sorted at every level (stable hashing). */

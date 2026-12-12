@@ -100,7 +100,7 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
    nsfc_form_check: quickstart OK — output matches expected/result.json
    ```
 
-   O resultado esperado é 1 achado e 14 entradas `skipped`, registrado em `samples/quickstart/expected/result.json`; a entrada e a captura estão em `samples/quickstart/input/` e `docs/assets/quickstart.png`.
+   O resultado esperado é 1 achado, 7 entradas `skipped` e 7 regras executadas sem diferenças (`clean`), registrado em `samples/quickstart/expected/result.json`; a entrada e a captura estão em `samples/quickstart/input/` e `docs/assets/quickstart.png`.
 
 **Desinstalar**: `dsh plugin --profile <name> remove dsh-nsfc-form-check` (ou remova a linha do patch do perfil).
 
