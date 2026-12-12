@@ -329,6 +329,45 @@ describe('docx and metadata handling', () => {
   })
 })
 
+describe('report boundaries', () => {
+  it('keeps executed-clean rules out of skipped and reports them separately', async () => {
+    const ruleset = await loadPack()
+    const input = parseMaterial({
+      target: 'inline',
+      text: '正文中没有身份词',
+      metadata: { title: '项目名称', author: '匿名', company: '某公司', lastModifiedBy: '某人' },
+    })
+    const report = runCheck(input, ruleset, runOptions({ roster: ROSTER }))
+    expect(report.issues.map((issue) => issue.ruleId)).toEqual(['NF-006'])
+    expect([...(report.clean ?? [])].sort()).toEqual(
+      ['NF-001', 'NF-002', 'NF-003', 'NF-004', 'NF-005', 'NF-007', 'NF-008'].sort(),
+    )
+    expect(report.skipped.map((entry) => entry.rule).sort()).toEqual(
+      ['NF-009', 'NF-010', 'NF-011', 'NF-012', 'NF-013', 'NF-014', 'NF-015'].sort(),
+    )
+    const view = buildView(report)
+    expect(view.skippedCount).toBe(7)
+    expect(view.cleanCount).toBe(7)
+    expect(view.warnings).toEqual([])
+    const unexecuted = view.markdown.split('## 未执行的检查')[1]?.split('## 解析告警')[0] ?? ''
+    expect(unexecuted).not.toContain('NF-005')
+    expect(view.markdown).toContain('## 已执行的检查（无差异）')
+  })
+
+  it('carries reader warnings into the report and the rendered view', async () => {
+    const ruleset = await loadPack()
+    const buffer = buildDocx(['正文'], {}, { includeCore: false, includeComments: true })
+    const input = parseMaterial({ target: 'proposal.docx', bytes: buffer })
+    expect(input.warnings.join(' ')).toContain('docProps/core.xml')
+    const report = runCheck(input, ruleset, runOptions({ roster: ROSTER }))
+    expect(report.warnings?.join(' ')).toContain('docProps/core.xml')
+    expect(report.warnings?.join(' ')).toContain('批注')
+    const view = buildView(report)
+    expect(view.warnings.join(' ')).toContain('批注')
+    expect(view.markdown).toContain('缺少 docProps/core.xml')
+  })
+})
+
 describe('material reader', () => {
   it('rejects empty material instead of reporting an empty result', () => {
     expect(() => parseMaterial({ target: 'inline', text: '   ' })).toThrow(/未能从材料中读取到任何正文行/)

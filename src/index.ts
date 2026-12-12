@@ -166,6 +166,9 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
             },
             issueCount: { type: 'integer' },
             skippedCount: { type: 'integer' },
+            clean: { type: 'array', items: { type: 'string' } },
+            cleanCount: { type: 'integer' },
+            warnings: { type: 'array', items: { type: 'string' } },
             markdown: { type: 'string' },
             reportJson: { type: 'string' },
           },
@@ -189,6 +192,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
           disabledRules: config.disabledRules,
           onlyRules: only,
           skipNotes: config.skipNotes === '' ? undefined : config.skipNotes,
+          warnings: input.warnings,
           roster: rosterFrom(config, {
             authorNames: (args.authorNames ?? []) as string[],
             institutionNames: (args.institutionNames ?? []) as string[],

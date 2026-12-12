@@ -53,6 +53,8 @@ export interface CheckOptions {
   disabledRules: readonly string[]
   onlyRules: readonly string[]
   skipNotes?: string
+  /** Non-fatal reader notes that must travel with the report. */
+  warnings?: readonly string[]
   /** Identity terms the deployment knows about. */
   roster: Roster
 }
@@ -574,10 +576,15 @@ export function runCheck(input: ProposalInput, ruleset: Ruleset, options: CheckO
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
   }
+  // A rule that ran and found nothing is not an unexecuted rule. Put it in
+  // `clean`, not `skipped`; otherwise the view labels it "未执行的检查" and
+  // `skippedCount` loses its meaning (regression fixed in 0.2.5, then lost in
+  // this plugin's hand-written core while the shared table engine kept it).
+  const clean: string[] = []
   for (const rule of ruleset.rules) {
     if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
     if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
+    clean.push(rule.id)
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -596,5 +603,9 @@ export function runCheck(input: ProposalInput, ruleset: Ruleset, options: CheckO
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    clean,
+    // The material reader's notes belong to the report even when a caller
+    // forgets to forward them; `options.warnings` is only an escape hatch.
+    warnings: options.warnings ?? input.warnings,
   })
 }

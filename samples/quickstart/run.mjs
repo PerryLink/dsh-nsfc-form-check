@@ -38,6 +38,8 @@ const summary = {
   issueCount: result.issueCount,
   summary: result.summary,
   skippedCount: result.skippedCount,
+  cleanCount: result.cleanCount,
+  warningsCount: result.warnings.length,
 }
 
 if (process.argv.includes('--json')) {
@@ -57,5 +59,5 @@ if (process.argv.includes('--json')) {
     `${tool.name}: ${summary.issueCount} issue(s) — error ${summary.summary.error}, ` +
       `warn ${summary.summary.warn}, info ${summary.summary.info}`,
   )
-  console.log('skipped: ' + summary.skippedCount)
+  console.log(`clean: ${summary.cleanCount}, skipped: ${summary.skippedCount}, warnings: ${summary.warningsCount}`)
 }

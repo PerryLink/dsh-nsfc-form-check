@@ -42,7 +42,7 @@ dsh plugin --profile <name> add dsh-nsfc-form-check
 
 `dsh-nsfc-form-check` reads one National Natural Science Foundation of China (NSFC) proposal — its body lines, its electronic document properties, and the institution's own lists of applicant, institution and advisor names — and checks that material against a versioned rule pack: whether a roster is configured, where the configured identity terms occur in the body, what the title, author, company and last-modified-by properties carry, whether the material fits the length limit the deployment set, whether the configured form-review items and repeat-application disclosure are present, whether the advisor's name has been filled in as the yearly guidelines require, and whether any configured classified or sensitive term appears.
 
-Every finding names the clause it came from and states whether that clause is a direct requirement, a principle, or a local configuration. Every check that could not run is listed in `skipped` with its reason. An empty finding list therefore never means nothing was wrong — read `NF-001` and the `skipped` entries before drawing any conclusion.
+Every finding names the clause it came from and states whether that clause is a direct requirement, a principle, or a local configuration. Every check that could not run is listed in `skipped` with its reason, while rules that ran and found no difference are listed separately under `clean`, not in `skipped`. An empty finding list therefore never means nothing was wrong — read `NF-001` and the `skipped` entries before drawing any conclusion.
 
 It lists literal differences only: no compliance verdict, no liability finding, no replacement for the reviewer. It accepts `.docx`, `.txt`, `.md`, `.json` and `.yaml`; `.pdf` is not parsed (see "Material format" for why). Plain ESM, no network, no model call, no native code.
 
@@ -98,7 +98,7 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
    nsfc_form_check: quickstart OK — output matches expected/result.json
    ```
 
-   The expected result is 1 finding and 14 `skipped` entries, recorded in `samples/quickstart/expected/result.json`; the input and screenshot are in `samples/quickstart/input/` and `docs/assets/quickstart.png`.
+   The expected result is 1 finding, 7 `skipped` entries and 7 executed-clean (`clean`) rules, recorded in `samples/quickstart/expected/result.json`; the input and screenshot are in `samples/quickstart/input/` and `docs/assets/quickstart.png`.
 
 **Uninstall**: `dsh plugin --profile <name> remove dsh-nsfc-form-check` (or remove the row from the profile patch).
 

@@ -124,14 +124,23 @@ export function appXml(properties: { company?: string }): string {
 export function buildDocx(
   paragraphs: readonly string[],
   properties: { title?: string; creator?: string; lastModifiedBy?: string; company?: string } = {},
+  options: { includeCore?: boolean; includeComments?: boolean; includeHeader?: boolean } = {},
 ): Buffer {
   const entries: Entry[] = [
     { name: '[Content_Types].xml', data: Buffer.from('<?xml version="1.0"?><Types/>', 'utf8') },
     { name: 'word/document.xml', data: Buffer.from(documentXml(paragraphs), 'utf8') },
-    { name: 'docProps/core.xml', data: Buffer.from(coreXml(properties), 'utf8') },
   ]
+  if (options.includeCore !== false) {
+    entries.push({ name: 'docProps/core.xml', data: Buffer.from(coreXml(properties), 'utf8') })
+  }
   if (properties.company !== undefined) {
     entries.push({ name: 'docProps/app.xml', data: Buffer.from(appXml(properties), 'utf8') })
+  }
+  if (options.includeComments === true) {
+    entries.push({ name: 'word/comments.xml', data: Buffer.from('<w:comments/>', 'utf8') })
+  }
+  if (options.includeHeader === true) {
+    entries.push({ name: 'word/header1.xml', data: Buffer.from('<w:hdr/>', 'utf8') })
   }
   return buildZip(entries)
 }

@@ -21,6 +21,9 @@ export interface ReportView {
   summary: { error: number; warn: number; info: number }
   issueCount: number
   skippedCount: number
+  cleanCount: number
+  clean: string[]
+  warnings: string[]
   markdown: string
   reportJson: string
 }
@@ -62,6 +65,7 @@ export function buildView(report: Report): ReportView {
   lines.push(`- 检查时间：${report.checkedAt}`)
   lines.push(`- 规则集版本：${report.rulesetVersion}`)
   lines.push(`- 统计：错误 ${report.summary.error} · 提示 ${report.summary.warn} · 参考 ${report.summary.info}`)
+  lines.push(`- 已执行且无差异：${report.clean?.length ?? 0} 项`)
   lines.push('')
   lines.push('## 差异明细')
   lines.push('')
@@ -71,6 +75,17 @@ export function buildView(report: Report): ReportView {
   } else {
     lines.push(...issueLines(report.issues))
   }
+  lines.push('## 已执行的检查（无差异）')
+  lines.push('')
+  const clean = report.clean ?? []
+  if (clean.length === 0) {
+    lines.push('没有已执行且无差异的规则。')
+  } else {
+    lines.push(`以下 ${clean.length} 项检查已执行，未发现差异：`)
+    lines.push('')
+    for (const ruleId of clean) lines.push(`- \`${ruleId}\``)
+  }
+  lines.push('')
   lines.push('## 未执行的检查')
   lines.push('')
   if (report.skipped.length === 0) {
@@ -79,6 +94,17 @@ export function buildView(report: Report): ReportView {
     lines.push(`以下 ${report.skipped.length} 项检查未执行，其结论不包含在本报告中：`)
     lines.push('')
     for (const entry of report.skipped) lines.push(`- \`${entry.rule}\`：${entry.reason}`)
+  }
+  lines.push('')
+  lines.push('## 解析告警')
+  lines.push('')
+  const warnings = report.warnings ?? []
+  if (warnings.length === 0) {
+    lines.push('未产生解析告警。')
+  } else {
+    lines.push(`以下 ${warnings.length} 条解析告警不改变规则结论，但说明部分材料未被读取：`)
+    lines.push('')
+    for (const warning of warnings) lines.push(`- ${warning}`)
   }
   lines.push('')
   lines.push('---')
@@ -93,6 +119,9 @@ export function buildView(report: Report): ReportView {
     summary: report.summary,
     issueCount: report.issues.length,
     skippedCount: report.skipped.length,
+    cleanCount: clean.length,
+    clean,
+    warnings,
     markdown: lines.join('\n'),
     reportJson: canonicalJson(report),
   }

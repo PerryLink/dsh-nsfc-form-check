@@ -6,5 +6,7 @@
     "warn": 1,
     "info": 0
   },
-  "skippedCount": 14
+  "skippedCount": 7,
+  "cleanCount": 7,
+  "warningsCount": 0
 }

@@ -46,7 +46,7 @@ dsh plugin --profile <name> add dsh-nsfc-form-check
 
 `dsh-nsfc-form-check` 读取一份国家自然科学基金申请书——正文行、电子文档属性，以及本机构自己维护的申请人、依托单位与导师名单——再按版本化规则库逐条核对：名单是否配置，配置的身份词在正文的哪一行出现，标题、作者、单位、「最后修改者」四个属性各写了什么，材料是否超出使用方设定的长度限额，形式审查项与重复申请披露说明是否齐备，导师姓名是否已按当年指南要求如实填写，以及是否出现配置的涉密或敏感词。
 
-每一条发现都写出它所依据的条款，并标明该条款是直接规定、原则推论还是本机构配置；每一项无法执行的检查都以 `skipped` 连同原因列出。所以发现列表为空永远不等于没有问题——下结论前先看 `NF-001` 与 `skipped`。
+每一条发现都写出它所依据的条款，并标明该条款是直接规定、原则推论还是本机构配置；每一项无法执行的检查都以 `skipped` 连同原因列出，已执行且无差异的规则则单列为 `clean`，不混入 `skipped`。所以发现列表为空永远不等于没有问题——下结论前先看 `NF-001` 与 `skipped`。
 
 它只列材料与所引条款之间的字面差异，不判合规、不认定责任、不替代审核人。支持 `.docx`、`.txt`、`.md`、`.json`、`.yaml`；`.pdf` 不由本插件解析（原因见「材料格式」）。纯 ESM，无联网、不调用模型、无原生代码。
 
@@ -102,7 +102,7 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
    nsfc_form_check: quickstart OK — output matches expected/result.json
    ```
 
-   这份样例的期望结果是 1 条发现、14 条 `skipped`，见 `samples/quickstart/expected/result.json`；输入与截图在 `samples/quickstart/input/` 与 `docs/assets/quickstart.png`。
+   这份样例的期望结果是 1 条发现、7 条 `skipped`、7 条已执行且无差异（`clean`），见 `samples/quickstart/expected/result.json`；输入与截图在 `samples/quickstart/input/` 与 `docs/assets/quickstart.png`。
 
 **卸载**：`dsh plugin --profile <name> remove dsh-nsfc-form-check`（或从 profile patch 删掉该行）。
 
