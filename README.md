@@ -7,13 +7,13 @@
 
 # dsh-nsfc-form-check
 
-当前版本 `0.2.16`。
+当前版本 `0.2.17`。
 
 **把一份国自然申请书的身份线索、篇幅与形式项，逐条核对成本机构看得懂的差异清单。**
 
 面向科研管理人员的 DeepSeek Harness 检查插件：读取正文行与电子文档属性，按本机构名单和版本化规则库报出「哪条、哪行、差什么」，每条发现都标出所依据的条款与依据类型。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
