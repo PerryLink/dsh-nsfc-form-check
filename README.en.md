@@ -7,13 +7,13 @@
 
 # dsh-nsfc-form-check
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Turn one NSFC proposal into a line-by-line difference list your research office can act on.**
 
 A DeepSeek Harness checker for research administrators: it reads the body lines and electronic document properties, then reports what is off, where, and against which clause — every finding names its basis and its basis kind.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
