@@ -55,9 +55,9 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-nsfc-form-check: líneas del cuerpo + propiedades del documento → compuerta de listas y tres pistas de reglas (NF-001…NF-015) → listas issues / skipped">
 </picture>
 
-![dsh-nsfc-form-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 

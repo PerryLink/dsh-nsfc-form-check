@@ -7,7 +7,7 @@
 
 # dsh-nsfc-form-check
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **把一份国自然申请书的身份线索、篇幅与形式项，逐条核对成本机构看得懂的差异清单。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-nsfc-form-check
 
 ## 它是什么
 
-![dsh-nsfc-form-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-nsfc-form-check` 读取一份国家自然科学基金申请书——正文行、电子文档属性，以及本机构自己维护的申请人、依托单位与导师名单——再按版本化规则库逐条核对：名单是否配置，配置的身份词在正文的哪一行出现，标题、作者、单位、「最后修改者」四个属性各写了什么，材料是否超出使用方设定的长度限额，形式审查项与重复申请披露说明是否齐备，导师姓名是否已按当年指南要求如实填写，以及是否出现配置的涉密或敏感词。
 

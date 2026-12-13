@@ -7,7 +7,7 @@
 
 # dsh-nsfc-form-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Turn one NSFC proposal into a line-by-line difference list your research office can act on.**
 
@@ -135,9 +135,9 @@ proposal.docx ──parse──▶ lines + properties ──check──▶ findi
 
 ### Examples
 
-![dsh-nsfc-form-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
+![dsh-nsfc-form-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 The table below is the example set: the first row is the detailed walkthrough, the remaining rows are short cases.
 
