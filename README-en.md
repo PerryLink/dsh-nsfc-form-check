@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-en-light.webp" width="100%" alt="dsh-nsfc-form-check: NSFC proposal form review — body lines and document properties, producing findings and skipped lists">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png" width="100%" alt="dsh-nsfc-form-check real tool-result card: the nsfc_form_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>nsfc_form_check</code> tool result — the absolute path of the shipped sample plus the three institutional rosters (applicant 张伟, institutions, advisors) as input, and the tool's genuine Markdown form-review report as output (NF-002 warn: applicant name 张伟 appears on line 12; 7 checks ran clean and NF-009–NF-015 are listed as not run with their reasons). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-nsfc-form-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Turn one NSFC proposal into a line-by-line difference list your research office can act on.**
 
@@ -355,6 +354,8 @@ pnpm run check:readmes    # five-language README consistency
 pnpm run check:citations  # verbatim citation check for the rule pack
 pnpm pack                 # the published tarball
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 `tests/docx-fixture.ts` builds real `.docx` packages in memory (a genuine ZIP with deflated entries), so the docx path is exercised end to end while the fixtures stay reviewable JSON. Quickstart: `node samples/quickstart/run.mjs --check`. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) and are safe to re-run.
 

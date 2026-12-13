@@ -1,6 +1,6 @@
 {
   "name": "dsh-nsfc-form-check",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "description": "国家自然科学基金申请书形式审查与匿名化提示（依据《国家自然科学基金条例》与申请人导入的当年指南，仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/quickstart.png",
+    "docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png",
     "samples",
     "TROUBLESHOOTING.md"
   ],

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-hero-zh-light.webp" width="100%" alt="dsh-nsfc-form-check：国自然申请书形式审查——正文逐行、属性逐字段，读出发现与 skipped 两份清单">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-nsfc-form-check/main/docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png" width="100%" alt="dsh-nsfc-form-check 真实工具结果卡片：DeepSeek Harness Web UI 中 nsfc_form_check 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>nsfc_form_check</code> 工具结果的真实渲染——输入是自带样例材料的绝对路径与三份本机构名单（申请人「张伟」、依托单位、导师），输出是工具真实返回的 Markdown 形式审查报告（NF-002 warn：第 12 行出现申请人姓名「张伟」；7 项已执行且无差异，NF-009–NF-015 共 7 项列入未执行并给出原因）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-nsfc-form-check
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **把一份国自然申请书的身份线索、篇幅与形式项，逐条核对成本机构看得懂的差异清单。**
 
@@ -355,6 +354,8 @@ pnpm run check:readmes    # 五语 README 一致性
 pnpm run check:citations  # 规则库引文逐字核验
 pnpm pack                 # 发布 tarball
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 `tests/docx-fixture.ts` 在内存里构造真实的 `.docx` 包（带 deflate 条目的真正 ZIP），所以 docx 路径是端到端跑的，同时夹具仍保持为可审阅的 JSON。快速试跑：`node samples/quickstart/run.mjs --check`。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行。
 
