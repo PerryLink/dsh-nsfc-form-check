@@ -6,7 +6,7 @@
 
 # dsh-nsfc-form-check
 
-Versión actual `0.2.21`.
+Versión actual `0.2.22`.
 
 **Convierte una solicitud al NSFC en una lista de diferencias línea por línea que su oficina de investigación puede accionar.**
 

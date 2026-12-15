@@ -6,7 +6,7 @@
 
 # dsh-nsfc-form-check
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Turn one NSFC proposal into a line-by-line difference list your research office can act on.**
 
