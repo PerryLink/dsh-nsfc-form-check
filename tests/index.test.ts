@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { loadRuleset } from '../src/shared/ruleset.ts'
-import { MaterialError, parseMaterial, textFromDocumentXml } from '../src/parse.ts'
+import { MAX_MATERIAL_BYTES, MaterialError, parseMaterial, readZipEntries, textFromDocumentXml } from '../src/parse.ts'
 import { runCheck, type Roster } from '../src/check.ts'
 import { rosterFrom } from '../src/index.ts'
 import { buildView } from '../src/view.ts'
@@ -239,6 +239,7 @@ describe('anonymity scope', () => {
       .sort((left, right) => (left ?? 0) - (right ?? 0))
     expect(lines).toEqual([2, 4])
     for (const issue of issuesOf(report, 'NF-003')) expect(issue.locator.line).toBeUndefined()
+    expect(buildView(report).markdown).toContain('第2行')
   })
 
   it('honours the allow list so a common surname does not flood the report', async () => {
@@ -317,6 +318,12 @@ describe('docx and metadata handling', () => {
     expect(() => parseMaterial({ target: 'proposal.docx', bytes: Buffer.from('not a zip at all') })).toThrow(MaterialError)
   })
 
+  it('rejects an oversized material and a decompression bomb entry', () => {
+    expect(() => parseMaterial({ target: 'big.docx', bytes: { byteLength: MAX_MATERIAL_BYTES + 1 } as unknown as Buffer })).toThrow(/过大/u)
+    const buffer = buildDocx(['x'.repeat(2000)], {})
+    expect(() => readZipEntries(buffer, { only: ['word/document.xml'], maxEntryBytes: 100 })).toThrow(/ZIP/u)
+  })
+
   it('decodes XML entities in document text', () => {
     expect(textFromDocumentXml('<w:body><w:p><w:r><w:t>a &amp; b</w:t></w:r></w:p></w:body>')).toEqual(['a & b'])
   })
@@ -366,6 +373,41 @@ describe('report boundaries', () => {
     expect(view.warnings.join(' ')).toContain('批注')
     expect(view.markdown).toContain('缺少 docProps/core.xml')
   })
+
+  it('does not run disabled or unselected rules at all', async () => {
+    const ruleset = await loadPack()
+    const input = parseMaterial({ target: 'inline', text: '由张伟负责' })
+    const disabled = runCheck(input, ruleset, runOptions({ roster: ROSTER, disabledRules: ['NF-002'] }))
+    expect(issuesOf(disabled, 'NF-002')).toHaveLength(0)
+    expect(disabled.skipped.find((entry) => entry.rule === 'NF-002')?.reason).toContain('禁用')
+    expect(disabled.clean ?? []).not.toContain('NF-002')
+    const only = runCheck(input, ruleset, runOptions({ roster: ROSTER, onlyRules: ['NF-001'] }))
+    expect(only.issues.filter((issue) => issue.ruleId !== 'NF-001')).toEqual([])
+    expect(only.clean).toEqual(['NF-001'])
+  })
+
+  it('never reports a rule without an implemented checker as clean', async () => {
+    const ruleset = await loadPack()
+    const template = ruleset.rules[0]!
+    const extended = {
+      ...ruleset,
+      rules: [...ruleset.rules, { ...template, id: 'NF-999', title: 'extra', params: {} }],
+    }
+    const report = runCheck(parseMaterial({ target: 'inline', text: '正文' }), extended, runOptions())
+    expect(report.skipped.find((entry) => entry.rule === 'NF-999')?.reason).toContain('没有实现')
+    expect(report.clean ?? []).not.toContain('NF-999')
+  })
+
+  it('does not crash when a rule pack omits a rule the engine knows', async () => {
+    const ruleset = await loadPack()
+    const reduced = { ...ruleset, rules: ruleset.rules.filter((rule) => rule.id !== 'NF-002') }
+    const report = runCheck(
+      parseMaterial({ target: 'inline', text: '由张伟负责' }),
+      reduced,
+      runOptions({ roster: ROSTER }),
+    )
+    expect(report.issues.some((issue) => issue.ruleId === 'NF-002')).toBe(false)
+  })
 })
 
 describe('material reader', () => {
@@ -377,6 +419,15 @@ describe('material reader', () => {
     const input = parseMaterial({
       target: 'inline',
       text: JSON.stringify({ lines: ['甲', '乙'], metadata: { author: '张伟' } }),
+    })
+    expect(input.lines.map((entry) => entry.text)).toEqual(['甲', '乙'])
+    expect(input.metadata.author).toBe('张伟')
+  })
+
+  it('accepts a YAML payload with explicit lines and metadata', () => {
+    const input = parseMaterial({
+      target: 'proposal.yaml',
+      text: 'lines:\n- 甲\n- 乙\nmetadata:\n  author: 张伟\n',
     })
     expect(input.lines.map((entry) => entry.text)).toEqual(['甲', '乙'])
     expect(input.metadata.author).toBe('张伟')

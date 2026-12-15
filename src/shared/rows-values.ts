@@ -135,11 +135,33 @@ export function sumCheck(ctx: CheckContext): void {
     ctx.skip('规则库未配置 field 或 headerField，本条不执行')
     return
   }
-  const parsed = ctx.input.rows
-    .map((row) => numberOf(valueOf(ctx.input, row, field)))
-    .filter((value): value is number => value !== undefined)
+  if (!columnExists(ctx.input, field)) {
+    ctx.skip(`材料没有「${field}」列，本条不适用`)
+    return
+  }
+  const badRows: { row: number; raw: string }[] = []
+  const parsed: number[] = []
+  for (const row of ctx.input.rows) {
+    const raw = (valueOf(ctx.input, row, field) ?? '').trim()
+    const value = numberOf(raw)
+    if (value === undefined) {
+      badRows.push({ row: row.row, raw })
+      continue
+    }
+    parsed.push(value)
+  }
+  for (const bad of badRows) {
+    ctx.add(
+      locatorOf(bad.row, field),
+      bad.raw === ''
+        ? `第 ${bad.row} 行「${field}」为空，未计入合计`
+        : `第 ${bad.row} 行「${field}」的值「${bad.raw}」无法解析为数字，未计入合计`,
+      `每一行「${field}」都应填写可解析的数值`,
+      str(ctx.params, 'fix', '补填或核对分值；本条只做加法核对'),
+    )
+  }
   if (parsed.length === 0) {
-    ctx.skip(`材料没有可解析为数字的「${field}」值，无法核对合计`)
+    if (badRows.length === 0) ctx.skip(`材料没有可解析为数字的「${field}」值，无法核对合计`)
     return
   }
   const declared = numberOf(ctx.input.header[headerField])

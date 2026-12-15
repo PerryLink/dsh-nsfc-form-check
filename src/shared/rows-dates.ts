@@ -22,6 +22,7 @@ export function dateCheck(ctx: CheckContext): void {
     return
   }
   const today = ctx.options.checkedAt.slice(0, 10)
+  let compared = 0
   for (const row of ctx.input.rows) {
     const raw = (valueOf(ctx.input, row, field) ?? '').trim()
     if (raw === '') continue
@@ -41,6 +42,7 @@ export function dateCheck(ctx: CheckContext): void {
       notAfterField !== '' ? (valueOf(ctx.input, row, notAfterField) ?? '') : notAfter === 'today' ? today : notAfter
 
     if (lowerRaw !== '') {
+      compared += 1
       const lower = parseWallClock(lowerRaw)
       if (lower === undefined) {
         ctx.add(
@@ -59,6 +61,7 @@ export function dateCheck(ctx: CheckContext): void {
       }
     }
     if (upperRaw === '') continue
+    compared += 1
     const upper = parseWallClock(upperRaw)
     if (upper === undefined) {
       ctx.add(
@@ -76,6 +79,9 @@ export function dateCheck(ctx: CheckContext): void {
       `「${field}」不应晚于 ${upper.date}`,
       str(ctx.params, 'fix', '核对两个日期的填写；本条只比较先后'),
     )
+  }
+  if ((notBeforeField !== '' || notAfterField !== '' || notBefore !== '' || notAfter !== '') && compared === 0) {
+    ctx.skip(`材料没有可与「${field}」比较的日期，无法核对日期先后`)
   }
 }
 

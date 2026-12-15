@@ -7,7 +7,7 @@
  * without a plugin context.
  */
 
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { loadRuleset } from './ruleset.ts'
 import type { Ruleset } from './rules.ts'
 
@@ -18,10 +18,13 @@ const cache = new Map<string, Promise<Ruleset>>()
  * @param path - absolute path to the rule-pack YAML.
  * @returns the validated ruleset.
  */
-export function loadRulesetFile(path: string): Promise<Ruleset> {
+export function loadRulesetFile(path: string, maxBytes = 20 * 1024 * 1024): Promise<Ruleset> {
   const cached = cache.get(path)
   if (cached !== undefined) return cached
-  const pending = readFile(path, 'utf8').then((text) => loadRuleset(text))
+  const pending = stat(path).then(async (info) => {
+    if (info.size > maxBytes) throw new Error(`规则库文件过大：${info.size} 字节，上限 ${maxBytes} 字节`)
+    return loadRuleset(await readFile(path, 'utf8'))
+  })
   cache.set(path, pending)
   pending.catch(() => cache.delete(path))
   return pending

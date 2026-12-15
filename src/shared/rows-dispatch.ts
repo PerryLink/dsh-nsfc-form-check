@@ -203,6 +203,7 @@ export function runTableCheck(input: TableInput, ruleset: Ruleset, options: Tabl
   const already = new Set(skipped.map((entry) => entry.rule))
   for (const [ruleId, reason] of reasons) {
     if (already.has(ruleId)) continue
+    if (fired.has(ruleId)) continue
     if (disabled.has(ruleId) || (only.size > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)

@@ -308,7 +308,11 @@ class Reader {
    */
   readNested(keyIndent: number): unknown {
     const next = this.peek()
-    if (next === undefined || next.indent <= keyIndent) return null
+    if (next === undefined || next.indent < keyIndent) return null
+    if (next.indent === keyIndent) {
+      // A block sequence may sit at the same indentation as its mapping key.
+      return isSequenceItem(next.text) ? this.readSequence(next.indent) : null
+    }
     return this.readCollection(next.indent)
   }
 

@@ -7,7 +7,6 @@
 import { parseWallClock } from './datetime.ts'
 import { columnExists, filled, locatorOf, numberOf, optionalNumber, str, stringList, valueOf } from './rows-helpers.ts'
 import type { CheckContext } from './rows-helpers.ts'
-import type { Row } from './rows-types.ts'
 
 /** `thresholdPresence` — a row crossing the threshold must carry the named field. */
 export function thresholdPresence(ctx: CheckContext): void {
@@ -96,10 +95,10 @@ export function fieldComparison(ctx: CheckContext): void {
   for (const row of comparable) {
     const leftRaw = valueOf(ctx.input, row, leftField) ?? ''
     const rightRaw = valueOf(ctx.input, row, rightField) ?? ''
-    const left = numberOf(leftRaw)
-    const right = numberOf(rightRaw)
-    const leftDate = left === undefined ? parseWallClock(leftRaw) : undefined
-    const rightDate = right === undefined ? parseWallClock(rightRaw) : undefined
+    const leftDate = parseWallClock(leftRaw)
+    const rightDate = parseWallClock(rightRaw)
+    const left = leftDate === undefined ? numberOf(leftRaw) : undefined
+    const right = rightDate === undefined ? numberOf(rightRaw) : undefined
     let ok: boolean | undefined
     if (left !== undefined && right !== undefined) {
       ok =
@@ -266,10 +265,6 @@ export function formula(ctx: CheckContext): void {
       filled(valueOf(ctx.input, row, resultField)) &&
       fields.every((field) => filled(valueOf(ctx.input, row, field))),
   )
-  if (usable.length === 0) {
-    ctx.skip(`材料没有同时填写「${resultField}」与 ${fields.join('、')} 的行，无法核对表达式`)
-    return
-  }
   // Rows usually carry the detail lines and the header carries the aggregate, so a
   // factor stated only in the header would otherwise never enter the arithmetic.
   // Comparing the header's own figures is therefore a legitimate second case.
@@ -334,7 +329,7 @@ export function formula(ctx: CheckContext): void {
   // are what there is to check. Run it only when no row could be checked, so a register
   // with a detail breakdown is never reported twice.
   if (usable.length > 0 || !headerUsable) return
-  const headerDeclared = numberOf(valueOf(ctx.input, {} as Row, resultField)) ?? numberOf(ctx.input.header[resultField])
+  const headerDeclared = numberOf(ctx.input.header[resultField])
   const headerValues = fields.map((field) => numberOf(ctx.input.header[field]))
   if (headerDeclared === undefined || headerValues.some((value) => value === undefined)) {
     ctx.skip(`材料表头的「${resultField}」或 ${fields.join('、')} 无法解析为数值，无法核对表达式`)

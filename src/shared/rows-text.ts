@@ -49,7 +49,8 @@ export function containsAny(ctx: CheckContext): void {
   for (const row of ctx.input.rows) {
     const text = valueOf(ctx.input, row, field) ?? ''
     if (text === '') continue
-    const hit = terms.find((term) => text.includes(term))
+    const lower = text.toLowerCase()
+    const hit = terms.find((term) => lower.includes(term.toLowerCase()))
     if (hit === undefined) continue
     ctx.add(
       locatorOf(row.row, field),

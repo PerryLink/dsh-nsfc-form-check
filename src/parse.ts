@@ -33,18 +33,30 @@ const EOCD_SIGNATURE = 0x06054b50
 const CENTRAL_SIGNATURE = 0x02014b50
 const LOCAL_SIGNATURE = 0x04034b50
 
+/** Maximum material size accepted by the in-memory reader. */
+export const MAX_MATERIAL_BYTES = 50 * 1024 * 1024
+
 /**
  * Read the entries of a ZIP archive.
  * @param buffer - the whole archive.
+ * @param options - optional entry-name filter and decompression bounds.
  * @returns entry path to bytes.
- * @throws MaterialError when the archive is not a ZIP, or uses an unsupported method.
+ * @throws MaterialError when the archive is not a ZIP, is oversized, or uses an unsupported method.
  */
-export function readZipEntries(buffer: Buffer): Map<string, Buffer> {
+export function readZipEntries(
+  buffer: Buffer,
+  options: { only?: readonly string[]; maxEntries?: number; maxEntryBytes?: number; maxTotalBytes?: number } = {},
+): Map<string, Buffer> {
+  const maxEntries = options.maxEntries ?? 1000
+  const maxEntryBytes = options.maxEntryBytes ?? 32 * 1024 * 1024
+  const maxTotalBytes = options.maxTotalBytes ?? 64 * 1024 * 1024
   const eocd = findEndOfCentralDirectory(buffer)
   if (eocd < 0) throw new MaterialError('不是有效的 ZIP 包（未找到中央目录）')
   const entryCount = buffer.readUInt16LE(eocd + 10)
+  if (entryCount > maxEntries) throw new MaterialError(`ZIP 条目过多（${entryCount}），上限 ${maxEntries}`)
   let offset = buffer.readUInt32LE(eocd + 16)
   const out = new Map<string, Buffer>()
+  let totalBytes = 0
   for (let index = 0; index < entryCount; index++) {
     if (offset + 46 > buffer.length) throw new MaterialError('ZIP 中央目录被截断')
     if (buffer.readUInt32LE(offset) !== CENTRAL_SIGNATURE) throw new MaterialError('ZIP 中央目录项签名不符')
@@ -57,14 +69,30 @@ export function readZipEntries(buffer: Buffer): Map<string, Buffer> {
     const name = buffer.toString('utf8', offset + 46, offset + 46 + nameLength)
     offset += 46 + nameLength + extraLength + commentLength
     if (name.endsWith('/')) continue
+    if (options.only !== undefined && !options.only.includes(name)) continue
+    if (localOffset + 30 > buffer.length) throw new MaterialError(`ZIP 本地头被截断：${name}`)
     if (buffer.readUInt32LE(localOffset) !== LOCAL_SIGNATURE) throw new MaterialError(`ZIP 本地头签名不符：${name}`)
     const localNameLength = buffer.readUInt16LE(localOffset + 26)
     const localExtraLength = buffer.readUInt16LE(localOffset + 28)
     const start = localOffset + 30 + localNameLength + localExtraLength
+    if (start + compressedSize > buffer.length) throw new MaterialError(`ZIP 条目数据被截断：${name}`)
     const raw = buffer.subarray(start, start + compressedSize)
-    if (method === 0) out.set(name, Buffer.from(raw))
-    else if (method === 8) out.set(name, inflateRawSync(raw))
-    else throw new MaterialError(`ZIP 压缩方法 ${method} 不受支持：${name}`)
+    let inflated: Buffer
+    if (method === 0) {
+      if (raw.length > maxEntryBytes) throw new MaterialError(`ZIP 条目过大：${name}`)
+      inflated = Buffer.from(raw)
+    } else if (method === 8) {
+      try {
+        inflated = inflateRawSync(raw, { maxOutputLength: maxEntryBytes })
+      } catch {
+        throw new MaterialError(`ZIP 条目解压失败或过大：${name}`)
+      }
+    } else {
+      throw new MaterialError(`ZIP 压缩方法 ${method} 不受支持：${name}`)
+    }
+    totalBytes += inflated.length
+    if (totalBytes > maxTotalBytes) throw new MaterialError(`ZIP 解压总量过大（上限 ${maxTotalBytes} 字节）`)
+    out.set(name, inflated)
   }
   return out
 }
@@ -126,7 +154,10 @@ function readCoreProperty(xml: string, tag: string): string | undefined {
  * @returns extracted paragraph lines and the properties a reader never sees.
  */
 export function extractDocx(buffer: Buffer): { lines: string[]; metadata: DocumentMetadata; warnings: string[] } {
-  const entries = readZipEntries(buffer)
+  const entries = readZipEntries(buffer, {
+    only: ['word/document.xml', 'docProps/core.xml', 'docProps/app.xml', 'word/comments.xml', 'word/header1.xml', 'word/footer1.xml'],
+    maxEntries: 200,
+  })
   const document = entries.get('word/document.xml')
   if (document === undefined) throw new MaterialError('docx 包中缺少 word/document.xml，可能不是 Word 文档')
   const warnings: string[] = []
@@ -186,6 +217,12 @@ function padLines(lines: string[]): TextLine[] {
  * @returns the normalized input.
  */
 export function parseMaterial(source: MaterialSource): ProposalInput {
+  if (source.bytes !== undefined && source.bytes.byteLength > MAX_MATERIAL_BYTES) {
+    throw new MaterialError(`材料文件过大（${source.bytes.byteLength} 字节，上限 ${MAX_MATERIAL_BYTES}）`)
+  }
+  if (source.text !== undefined && source.text.length > MAX_MATERIAL_BYTES) {
+    throw new MaterialError(`材料文本过大（${source.text.length} 字符，上限 ${MAX_MATERIAL_BYTES}）`)
+  }
   const warnings: string[] = []
   const extension = (source.target.split('.').pop() ?? '').toLowerCase()
   let lines: string[] = []
@@ -210,15 +247,25 @@ export function parseMaterial(source: MaterialSource): ProposalInput {
     }
   } else if (source.text !== undefined && source.text.trim() !== '') {
     const trimmed = source.text.trim()
-    if (trimmed.startsWith('{')) {
+    const isYaml = (extension === 'yaml' || extension === 'yml') && !trimmed.startsWith('{')
+    if (trimmed.startsWith('{') || isYaml) {
       let parsed: unknown
-      try {
-        parsed = JSON.parse(trimmed)
-      } catch (error) {
-        throw new MaterialError(`JSON 无法解析：${error instanceof Error ? error.message : String(error)}`)
+      if (isYaml) {
+        try {
+          parsed = parseYaml(trimmed)
+        } catch (error) {
+          if (error instanceof YamlSubsetError) throw new MaterialError(`YAML 无法解析：${error.message}`)
+          throw error
+        }
+      } else {
+        try {
+          parsed = JSON.parse(trimmed)
+        } catch (error) {
+          throw new MaterialError(`JSON 无法解析：${error instanceof Error ? error.message : String(error)}`)
+        }
       }
       if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new MaterialError('JSON 材料的根节点必须是对象')
+        throw new MaterialError(`${isYaml ? 'YAML' : 'JSON'} 材料的根节点必须是对象`)
       }
       const record = parsed as Record<string, unknown>
       if (Array.isArray(record.lines)) {

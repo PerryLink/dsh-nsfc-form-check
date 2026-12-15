@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { dirname, isAbsolute, resolve } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
@@ -6,7 +6,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 import { Config } from './config.ts'
 import type { Config as ConfigShape } from './config.ts'
 import { runCheck, type Roster } from './check.ts'
-import { MaterialError, parseMaterial, type MaterialSource } from './parse.ts'
+import { MAX_MATERIAL_BYTES, MaterialError, parseMaterial, type MaterialSource } from './parse.ts'
 import { buildView } from './view.ts'
 import { loadRulesetFile } from './shared/memo.ts'
 
@@ -75,6 +75,8 @@ async function readMaterial(
   if (file !== undefined && file.trim() !== '') {
     const path = resolve(file)
     signal.throwIfAborted()
+    const info = await stat(path)
+    if (info.size > MAX_MATERIAL_BYTES) throw new MaterialError(`材料文件过大（${info.size} 字节，上限 ${MAX_MATERIAL_BYTES}）`)
     const extension = (path.split('.').pop() ?? '').toLowerCase()
     if (extension === 'txt' || extension === 'md' || extension === 'json' || extension === 'yaml' || extension === 'yml') {
       const content = await readFile(path, { encoding: 'utf8', signal })

@@ -519,22 +519,22 @@ function checkClassifiedTerms(context: RuleContext): void {
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkRosterConfigured,
-  checkAuthorNames,
-  checkInstitutionNames,
-  checkAdvisorNames,
-  checkMetadataTitle,
-  checkMetadataAuthor,
-  checkMetadataCompany,
-  checkMetadataLastModifiedBy,
-  checkCoverPageScope,
-  checkLengthLimits,
-  checkFormReviewItems,
-  checkRepeatDisclosure,
-  checkOutOfScopeSections,
-  checkAdvisorDisclosure,
-  checkClassifiedTerms,
+const CHECKERS: readonly { ruleId: string; run: (context: RuleContext) => void }[] = [
+  { ruleId: 'NF-001', run: checkRosterConfigured },
+  { ruleId: 'NF-002', run: checkAuthorNames },
+  { ruleId: 'NF-003', run: checkInstitutionNames },
+  { ruleId: 'NF-004', run: checkAdvisorNames },
+  { ruleId: 'NF-005', run: checkMetadataTitle },
+  { ruleId: 'NF-006', run: checkMetadataAuthor },
+  { ruleId: 'NF-007', run: checkMetadataCompany },
+  { ruleId: 'NF-008', run: checkMetadataLastModifiedBy },
+  { ruleId: 'NF-009', run: checkCoverPageScope },
+  { ruleId: 'NF-010', run: checkLengthLimits },
+  { ruleId: 'NF-011', run: checkFormReviewItems },
+  { ruleId: 'NF-012', run: checkRepeatDisclosure },
+  { ruleId: 'NF-013', run: checkOutOfScopeSections },
+  { ruleId: 'NF-014', run: checkAdvisorDisclosure },
+  { ruleId: 'NF-015', run: checkClassifiedTerms },
 ]
 
 /**
@@ -565,7 +565,17 @@ export function runCheck(input: ProposalInput, ruleset: Ruleset, options: CheckO
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  // A disabled or unselected rule must not run at all: filtering only the
+  // report afterwards left its findings in `issues` while claiming the rule
+  // was skipped. A rule whose id has no checker (for example an id added in a
+  // replacement rule pack) is reported as skipped below, never as clean.
+  const declared = new Set(ruleset.rules.map((rule) => rule.id))
+  const implemented = new Set(CHECKERS.map((checker) => checker.ruleId))
+  for (const checker of CHECKERS) {
+    if (!declared.has(checker.ruleId)) continue
+    if (disabled.has(checker.ruleId) || (only.size > 0 && !only.has(checker.ruleId))) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -584,6 +594,11 @@ export function runCheck(input: ProposalInput, ruleset: Ruleset, options: CheckO
   for (const rule of ruleset.rules) {
     if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
     if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
+    if (!implemented.has(rule.id)) {
+      skipped.push({ rule: rule.id, reason: withNote('本引擎没有实现该规则 ID 的检查器，不能报告为已执行') })
+      already.add(rule.id)
+      continue
+    }
     clean.push(rule.id)
   }
   if (options.onlyRules.length > 0) {
