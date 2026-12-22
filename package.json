@@ -1,7 +1,7 @@
 {
   "name": "dsh-nsfc-form-check",
   "version": "0.2.25",
-  "description": "国家自然科学基金申请书形式审查与匿名化提示（依据《国家自然科学基金条例》与申请人导入的当年指南，仅提示差异，不作出定性结论）",
+  "description": "面向科研管理人员的 DeepSeek Harness 纯本地核查插件：按本机构名单与版本化规则库核对国家自然科学基金申请书正文身份线索、文档属性、篇幅限额、形式清单与涉密词，输出逐行复核差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png",
     "samples",
@@ -67,11 +68,13 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
-    "cordis",
     "nsfc",
-    "form"
+    "grant-proposal",
+    "anonymization",
+    "research-admin",
+    "checker",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
