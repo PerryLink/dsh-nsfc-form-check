@@ -1,6 +1,6 @@
 {
   "name": "dsh-nsfc-form-check",
-  "version": "0.2.25",
+  "version": "0.2.26",
   "description": "面向科研管理人员的 DeepSeek Harness 纯本地核查插件：按本机构名单与版本化规则库核对国家自然科学基金申请书正文身份线索、文档属性、篇幅限额、形式清单与涉密词，输出逐行复核差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
