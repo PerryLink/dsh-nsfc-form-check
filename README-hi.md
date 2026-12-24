@@ -5,7 +5,7 @@
 [中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · ऑफ़लाइन स्थानीय केवल-पठन प्लगइन
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · ऑफ़लाइन स्थानीय केवल-पठन प्लगइन
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -77,7 +77,7 @@ pnpm install && pnpm run build && node samples/quickstart/run.mjs --check
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **पैकेज प्रबंधक**: `pnpm@11.7.0`
 - **रनटाइम**: Windows, macOS और Linux पर पूर्णतः ऑफ़लाइन स्थानीय निष्पादन

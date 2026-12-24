@@ -5,7 +5,7 @@
 [中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Plugin local offline somente leitura
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Plugin local offline somente leitura
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -77,7 +77,7 @@ As listas não vêm empacotadas; configure `authorNames`, `institutionNames`, `a
 
 ## Compatibilidade
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Gerenciador de pacotes**: `pnpm@11.7.0`
 - **Runtime**: Execução local totalmente offline em Windows, macOS e Linux
