@@ -14,6 +14,8 @@ export const name = 'dsh-nsfc-form-check'
 export const inject = ['tools']
 export { Config, loadRulesetOrPack }
 export { loadExternalRulepackDir } from './rulepack-loader.ts'
+export { REPORT_SCHEMA, toPerrylinkReportV1, renderFallbackMarkdown } from './report-v1.ts'
+export type { PerrylinkReportV1, ReportV1Finding } from './report-v1.ts'
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'nsfc_form_check'
