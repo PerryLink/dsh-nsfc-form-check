@@ -25,6 +25,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The rulepack-loader tests read a sibling ../dsh-rulepacks fixture.
+      # Pin it so the fixture does not drift with that repo's main branch.
+      - name: Check out the rulepack fixture
+        run: git clone --depth 1 --branch v0.2.0 https://github.com/PerryLink/dsh-rulepacks.git ../dsh-rulepacks
       - run: pnpm run typecheck
       - run: pnpm test
       - run: pnpm run build
