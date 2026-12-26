@@ -20,6 +20,8 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 
 ## 快速上手
 
+> **使用前两条关键提醒**：① 本插件支持 `.docx` / `.txt` / `.md` / `.json` / `.yaml`，**拒收 `.pdf`**（请先导出或另存为 `.docx` / 纯文本）；② 首次使用需在配置中填入 `authorNames`、`institutionNames` 或 `advisorNames`，三者全空时 `NF-001` 会最先触发且依赖名单的匿名核查规则将全部显示为 `skipped`（未执行，非通过）。
+
 1. 在 DSH 中安装并启用插件：
 
 ```bash

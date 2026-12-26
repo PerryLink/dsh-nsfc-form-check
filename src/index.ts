@@ -9,6 +9,8 @@ import { runCheck, type Roster } from './check.ts'
 import { MAX_MATERIAL_BYTES, MaterialError, parseMaterial, type MaterialSource } from './parse.ts'
 import { buildView } from './view.ts'
 import { loadRulesetOrPack } from './rulepack-loader.ts'
+import { registerPluginSkill } from './skill.ts'
+import { COMMAND_NAME, registerNsfcCommand } from './command.ts'
 
 export const name = 'dsh-nsfc-form-check'
 export const inject = ['tools']
@@ -19,6 +21,7 @@ export type { PerrylinkReportV1, ReportV1Finding } from './report-v1.ts'
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'nsfc_form_check'
+export { COMMAND_NAME }
 
 /**
  * Locate a package-owned file such as the rule pack.
@@ -110,7 +113,27 @@ function describeRoster(values: readonly string[]): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(() => {
+        const dispose = registerPluginSkill(skillCtx)
+        return () => dispose?.()
+      }, 'nsfc-form-check.skill')
+    } else {
+      registerPluginSkill(skillCtx)
+    }
+  })
   const configured = rosterFrom(config)
+  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+    if (typeof cmdCtx.effect === 'function') {
+      cmdCtx.effect(() => {
+        const dispose = registerNsfcCommand(cmdCtx, config, name, configured, resolvePackageFile)
+        return () => dispose?.()
+      }, 'nsfc-form-check.command')
+    } else {
+      registerNsfcCommand(cmdCtx, config, name, configured, resolvePackageFile)
+    }
+  })
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,

@@ -26,11 +26,22 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-nsfc-form-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次基金申请书形式审查，告诉我发现了几条问题、有多少条检查未执行。
+
+*(Bundled sample: `samples/quickstart/input/NF-002-unsafe.json`)*
+
+
 2. Run the bundled quickstart sample (`samples/quickstart/input/NF-002-unsafe.json`) in chat:
 
 ```text
 Run an NSFC form check with the bundled sample and tell me how many issues were found and how many checks were skipped.
 ```
+
+> **Before checking a real proposal**:
+> - **Supported formats**: `.docx`, `.txt`, `.md`, `.json`, `.yaml` only (**`.pdf` is not parsed directly** — export or convert to `.docx`/`.txt` first).
+> - **Identity rosters**: Configure `authorNames`, `institutionNames`, and `advisorNames` in your profile; if all three are left empty, `NF-001` fires first and roster-dependent checks report `skipped`.
 
 3. To reproduce the expected output offline from the repository directory:
 

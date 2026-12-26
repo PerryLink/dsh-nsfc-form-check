@@ -18,9 +18,6 @@
     "cordis.patch.yml",
     "README.md",
     "README-en.md",
-    "README-es.md",
-    "README-pt.md",
-    "README-hi.md",
     "locale/*.json",
     "icon.svg",
     "rules",
@@ -30,7 +27,8 @@
     "docs/assets/quickstart.png",
     "docs/assets/dsh-nsfc-form-check-tool-card-2026-12-13.png",
     "samples",
-    "TROUBLESHOOTING.md"
+    "TROUBLESHOOTING.md",
+    "skills"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
