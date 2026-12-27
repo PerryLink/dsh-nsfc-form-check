@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -88,7 +88,7 @@ Rosters are not bundled with the package; configure `authorNames`, `institutionN
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Package Manager**: `pnpm@11.7.0`
 - **Runtime**: Fully offline local execution on Windows, macOS, and Linux
