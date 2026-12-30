@@ -5,8 +5,8 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 纯离线本地只读插件
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 纯离线本地只读插件
+<!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**6,458**（2026-10-07 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-07:2026-12-21/dsh-nsfc-form-check)；npm 官方口径，含 CI/镜像/爬虫）
@@ -89,8 +89,8 @@ pnpm install && pnpm run build && node samples/quickstart/run.mjs --check
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`
 - **包管理器**：`pnpm@11.7.0`
 - **运行方式**：纯本地离线，支持 Windows / macOS / Linux
 
@@ -126,4 +126,4 @@ pnpm run check
 
 <!-- automd:footer -->
 © PerryLink · [Apache-2.0](LICENSE)
-<!-- automd:footer -->
+<!-- /automd:footer -->
