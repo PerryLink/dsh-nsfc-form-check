@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "NSFC proposal form check",
-    "description": "Turn one NSFC proposal into a line-by-line difference list your research office can act on."
+    "description": "Turn one NSFC proposal into a line-by-line difference list your research office can act on.",
+    "detail": "docs/MARKET-en.md"
   }
 }
